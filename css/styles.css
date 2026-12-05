@@ -4,17 +4,17 @@
    ========================================================================== */
 
 :root {
-  --bg-canvas: #faf9f6;
+  --bg-canvas: #eef2f5;
   --bg-surface: #ffffff;
-  --bg-banded: #f2efe9;
-  --bg-subtle: #eae6dd;
+  --bg-banded: #e3e9ef;
+  --bg-subtle: #d8e0e8;
 
-  --border-hairline: #e2ddd3;
-  --border-strong: #c6bfb1;
+  --border-hairline: #cfd7e0;
+  --border-strong: #b1bcc8;
 
-  --text-primary: #18181a;
-  --text-secondary: #524f49;
-  --text-muted: #6b675f;
+  --text-primary: #141920;
+  --text-secondary: #47515e;
+  --text-muted: #5f6b7a;
 
   --accent: #1b365d;
   --accent-hover: #132847;
@@ -184,7 +184,7 @@ a {
   position: sticky;
   top: 0;
   z-index: 40;
-  background-color: rgba(250, 249, 246, 0.96);
+  background-color: rgba(238, 242, 245, 0.94);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border-hairline);
 }
