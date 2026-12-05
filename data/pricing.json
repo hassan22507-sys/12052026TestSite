@@ -1,0 +1,347 @@
+{
+  "productCode": "cwl_woven_logo_labels",
+  "productName": "Custom Woven Logo Labels",
+  "subtitle": "High-density 100-denier damask weave with precision ultrasonic or laser-cut sealed edges.",
+  "rating": {
+    "score": 4.9,
+    "reviewCount": 428
+  },
+  "currency": "USD",
+  "quantities": [50, 100, 250, 500, 1000, 2500, 5000],
+  "areaTiers": [
+    {
+      "id": "xs",
+      "label": "Up to 1.0 sq in",
+      "maxAreaSqIn": 1.0,
+      "description": "Compact hem tabs, sleeve pips & size flags",
+      "totals": {
+        "50": 54.00,
+        "100": 72.00,
+        "250": 115.00,
+        "500": 165.00,
+        "1000": 240.00,
+        "2500": 450.00,
+        "5000": 750.00
+      }
+    },
+    {
+      "id": "sm",
+      "label": "1.01 – 2.0 sq in",
+      "maxAreaSqIn": 2.0,
+      "description": "Standard neck labels & center-fold care tags",
+      "totals": {
+        "50": 62.00,
+        "100": 84.00,
+        "250": 135.00,
+        "500": 195.00,
+        "1000": 280.00,
+        "2500": 525.00,
+        "5000": 900.00
+      }
+    },
+    {
+      "id": "md",
+      "label": "2.01 – 3.5 sq in",
+      "maxAreaSqIn": 3.5,
+      "description": "Wide main brand labels & outerwear patches",
+      "totals": {
+        "50": 74.00,
+        "100": 99.00,
+        "250": 160.00,
+        "500": 235.00,
+        "1000": 350.00,
+        "2500": 675.00,
+        "5000": 1150.00
+      }
+    },
+    {
+      "id": "lg",
+      "label": "3.51 – 6.0 sq in",
+      "maxAreaSqIn": 6.0,
+      "description": "Oversized jacket back patches & studio crests",
+      "totals": {
+        "50": 92.00,
+        "100": 124.00,
+        "250": 205.00,
+        "500": 305.00,
+        "1000": 460.00,
+        "2500": 900.00,
+        "5000": 1550.00
+      }
+    }
+  ],
+  "sizePresets": [
+    { "id": "neck_classic", "name": "Classic Neck", "width": 2.25, "height": 0.75, "note": "2.25\" × 0.75\"" },
+    { "id": "neck_wide", "name": "Wide Collar", "width": 2.5, "height": 1.0, "note": "2.50\" × 1.00\"" },
+    { "id": "hem_tab", "name": "Hem Tab", "width": 1.0, "height": 1.0, "note": "1.00\" × 1.00\"" },
+    { "id": "center_care", "name": "Center Fold", "width": 1.25, "height": 2.0, "note": "1.25\" × 2.00\" open" },
+    { "id": "outerwear_patch", "name": "Crest Patch", "width": 2.5, "height": 2.0, "note": "2.50\" × 2.00\"" }
+  ],
+  "weaveStyles": [
+    {
+      "id": "damask_hd",
+      "name": "High-Density Damask",
+      "spec": "100D Polyester · Crisp Fine Detail",
+      "multiplier": 1.0,
+      "badge": "Standard"
+    },
+    {
+      "id": "satin_weave",
+      "name": "Lustrous Woven Satin",
+      "spec": "Soft Gloss · Bridal & Luxury Knitwear",
+      "multiplier": 1.08,
+      "badge": "+8%"
+    },
+    {
+      "id": "taffeta_vintage",
+      "name": "Crisp Taffeta Weave",
+      "spec": "Heritage Texture · Denim & Workwear",
+      "multiplier": 0.96,
+      "badge": "-4%"
+    },
+    {
+      "id": "metallic_damask",
+      "name": "Metallic Lurex Damask",
+      "spec": "Gold / Silver Thread · Statement Finish",
+      "multiplier": 1.18,
+      "badge": "+18%"
+    }
+  ],
+  "foldTypes": [
+    {
+      "id": "end_fold",
+      "name": "End Fold",
+      "allowance": "+0.25\" per side seam allowance",
+      "icon": "./assets/images/fold_end_fold.svg",
+      "unitDelta": 0.0,
+      "description": "Left and right edges folded back cleanly for flush collar stitching."
+    },
+    {
+      "id": "straight_cut",
+      "name": "Straight Cut",
+      "allowance": "Flat heat-sealed edges, sew all 4 sides",
+      "icon": "./assets/images/fold_straight_cut.svg",
+      "unitDelta": 0.0,
+      "description": "Flat, crisp ultrasonic-sealed perimeter ideal for patches or topstitching."
+    },
+    {
+      "id": "center_fold",
+      "name": "Center Fold",
+      "allowance": "Creased in half for seam insertion",
+      "icon": "./assets/images/fold_center_fold.svg",
+      "unitDelta": 0.02,
+      "description": "Folded evenly down the middle for side seams, sleeve hems, and waistbands."
+    },
+    {
+      "id": "manhattan_fold",
+      "name": "Manhattan Fold",
+      "allowance": "Top tucked inward + center fold",
+      "icon": "./assets/images/fold_manhattan_fold.svg",
+      "unitDelta": 0.04,
+      "description": "Clean tucked top lip with center crease for premium streetwear hems."
+    },
+    {
+      "id": "miter_fold",
+      "name": "Miter Fold",
+      "allowance": "45° angled end tabs for hanging",
+      "icon": "./assets/images/fold_miter_fold.svg",
+      "unitDelta": 0.05,
+      "description": "Diagonal folded tabs sewn flat into necklines or used as locker loops."
+    },
+    {
+      "id": "loop_fold",
+      "name": "Loop Fold",
+      "allowance": "Extended loop tab for hanger hooks",
+      "icon": "./assets/images/fold_loop_fold.svg",
+      "unitDelta": 0.03,
+      "description": "Classic woven locker loop folded seamlessly into outerwear collars."
+    }
+  ],
+  "backings": [
+    {
+      "id": "sew_on",
+      "name": "Standard Sew-On",
+      "detail": "Softest drape against skin, ready for lockstitch.",
+      "unitDelta": 0.0
+    },
+    {
+      "id": "iron_on",
+      "name": "Iron-On Heat Seal",
+      "detail": "Thermal adhesive backing bonds permanently at 320°F.",
+      "unitDelta": 0.06
+    },
+    {
+      "id": "peel_stick",
+      "name": "Peel & Stick Adhesive",
+      "detail": "Temporary alignment tape for effortless sewing.",
+      "unitDelta": 0.05
+    },
+    {
+      "id": "soft_backing",
+      "name": "Soft Fleece Backing",
+      "detail": "Cushioned non-scratch backing for baby & activewear.",
+      "unitDelta": 0.07
+    }
+  ],
+  "turnaround": [
+    {
+      "id": "standard",
+      "name": "Standard Production",
+      "leadTime": "10–12 business days after proof approval",
+      "multiplier": 1.0
+    },
+    {
+      "id": "expedited",
+      "name": "Priority Express Loom",
+      "leadTime": "5–7 business days · Front-of-queue weaving",
+      "multiplier": 1.25
+    }
+  ],
+  "groundColors": [
+    { "id": "bone", "name": "Natural Bone", "hex": "#F2EDE4", "inkDefault": "#1C1B19", "border": "#D8D0C3" },
+    { "id": "obsidian", "name": "Matte Black", "hex": "#1B1B1D", "inkDefault": "#F4F1EA", "border": "#1B1B1D" },
+    { "id": "slate_navy", "name": "Heritage Navy", "hex": "#1E2B3C", "inkDefault": "#EFECE6", "border": "#1E2B3C" },
+    { "id": "sage_olive", "name": "Field Olive", "hex": "#4B5647", "inkDefault": "#F4F1EA", "border": "#4B5647" },
+    { "id": "warm_clay", "name": "Raw Terracotta", "hex": "#9C523B", "inkDefault": "#FAF6F0", "border": "#9C523B" },
+    { "id": "optic_white", "name": "Crisp White", "hex": "#FFFFFF", "inkDefault": "#18181A", "border": "#DCDAD3" }
+  ],
+  "threadColors": [
+    { "id": "charcoal", "name": "Charcoal Thread", "hex": "#1C1B19" },
+    { "id": "ivory", "name": "Warm Ivory Thread", "hex": "#F5F2EB" },
+    { "id": "gold_lurex", "name": "Antique Gold Thread", "hex": "#C29B48" },
+    { "id": "crimson", "name": "Signal Rust Thread", "hex": "#A93B2B" },
+    { "id": "cobalt", "name": "Studio Cobalt Thread", "hex": "#284B7E" }
+  ],
+  "sampleArtworks": [
+    {
+      "id": "kairo",
+      "name": "KAIRO & CO.",
+      "category": "Apparel Wordmark",
+      "defaultGround": "bone",
+      "defaultThread": "charcoal",
+      "src": "./assets/images/preset_kairo.svg"
+    },
+    {
+      "id": "atelier",
+      "name": "ATELIER NORTH",
+      "category": "Geometric Crest",
+      "defaultGround": "obsidian",
+      "defaultThread": "ivory",
+      "src": "./assets/images/preset_atelier.svg"
+    },
+    {
+      "id": "selvedge",
+      "name": "LOT 044 SELVEDGE",
+      "category": "Denim Spec Tag",
+      "defaultGround": "bone",
+      "defaultThread": "cobalt",
+      "src": "./assets/images/preset_selvedge.svg"
+    },
+    {
+      "id": "botanical",
+      "name": "VERDANT GOODS",
+      "category": "Botanical Emblem",
+      "defaultGround": "sage_olive",
+      "defaultThread": "ivory",
+      "src": "./assets/images/preset_botanical.svg"
+    }
+  ],
+  "gallery": [
+    {
+      "id": "damask_collar",
+      "src": "./assets/images/gallery_damask_collar.jpg",
+      "alt": "Custom high-density damask woven neck label stitched into organic cotton sweatshirt collar",
+      "caption": "End-Fold Damask · 100D Weave"
+    },
+    {
+      "id": "end_fold_stack",
+      "src": "./assets/images/gallery_end_fold_stack.jpg",
+      "alt": "Stack of natural bone and charcoal woven labels with folded ends on raw linen",
+      "caption": "Precision End-Fold Batch"
+    },
+    {
+      "id": "denim_hem",
+      "src": "./assets/images/gallery_denim_hem.jpg",
+      "alt": "Center-fold woven brand tab sewn into raw indigo selvedge denim seam",
+      "caption": "Center-Fold Selvedge Hem Tab"
+    },
+    {
+      "id": "thread_spools",
+      "src": "./assets/images/gallery_thread_spools.jpg",
+      "alt": "Polyester damask weaving thread cones and finished woven garment labels on travertine bench",
+      "caption": "OEKO-TEX Thread Color Matching"
+    }
+  ],
+  "relatedProducts": [
+    {
+      "id": "printed_care_labels",
+      "name": "Printed Satin Care & Size Labels",
+      "category": "Compliance & Sizing",
+      "startingPrice": 44.00,
+      "minQty": 50,
+      "image": "./assets/images/related_care_labels.jpg",
+      "alt": "Custom printed matte satin care and size labels fanned on travertine",
+      "presetConfig": {
+        "styleId": "satin_weave",
+        "foldId": "center_fold",
+        "width": 1.25,
+        "height": 2.0,
+        "qty": 100
+      }
+    },
+    {
+      "id": "cotton_hang_tags",
+      "name": "Uncoated Cotton Hang Tags",
+      "category": "Retail Packaging",
+      "startingPrice": 68.00,
+      "minQty": 100,
+      "image": "./assets/images/related_hang_tags.jpg",
+      "alt": "Thick cream cotton cardstock apparel hang tags with matte black string",
+      "presetConfig": {
+        "styleId": "taffeta_vintage",
+        "foldId": "straight_cut",
+        "width": 2.0,
+        "height": 3.0,
+        "qty": 100
+      }
+    },
+    {
+      "id": "woven_size_pips",
+      "name": "Woven Size Tabs (XS–XXL)",
+      "category": "Collar Add-Ons",
+      "startingPrice": 28.00,
+      "minQty": 50,
+      "image": "./assets/images/related_satin_woven.svg",
+      "alt": "Minimalist folded woven size pips in sizes XS through XXL",
+      "presetConfig": {
+        "styleId": "damask_hd",
+        "foldId": "center_fold",
+        "width": 0.5,
+        "height": 1.0,
+        "qty": 250
+      }
+    },
+    {
+      "id": "iron_on_patches",
+      "name": "Merrowed Woven Patches",
+      "category": "Outerwear & Caps",
+      "startingPrice": 89.00,
+      "minQty": 50,
+      "image": "./assets/images/related_iron_on_patches.svg",
+      "alt": "Heavy woven patches with merrowed border and heat-seal backing",
+      "presetConfig": {
+        "styleId": "metallic_damask",
+        "foldId": "straight_cut",
+        "width": 2.5,
+        "height": 2.0,
+        "qty": 100
+      }
+    }
+  ],
+  "promo": {
+    "code": "LOOM15",
+    "discountPercent": 15,
+    "headline": "Take 15% off your first production run",
+    "subcopy": "Apply code LOOM15 at cart checkout for 15% off any custom woven label order of 100+ units."
+  }
+}

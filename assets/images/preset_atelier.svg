@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 90" fill="none">
+  <path d="M130 14L144 26L130 38L116 26L130 14Z" stroke="currentColor" stroke-width="1.8"/>
+  <path d="M130 20V32M124 26H136" stroke="currentColor" stroke-width="1.4"/>
+  <text x="130" y="59" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="700" letter-spacing="4" fill="currentColor">ATELIER NORTH</text>
+  <text x="130" y="74" text-anchor="middle" font-family="sans-serif" font-size="8" letter-spacing="2" fill="currentColor" opacity="0.78">OUTERWEAR DIVISION</text>
+</svg>

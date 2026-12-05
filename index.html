@@ -1,0 +1,855 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Loomcraft Labels — Custom Woven Labels</title>
+    <meta
+      name="description"
+      content="Configure custom damask woven logo labels, fold finishes, backings, and live loom previews with transparent volume pricing."
+    />
+    <meta property="og:title" content="Loomcraft Labels — Custom Woven Labels" />
+    <meta
+      property="og:description"
+      content="Precision custom damask woven labels, satin garment tags, and bespoke apparel branding configured online with live loom proof previews."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="./css/styles.css" />
+    <script src="./js/app.js" defer></script>
+  </head>
+  <body>
+    <!-- Dismissible Slim Announcement Bar -->
+    <div id="promo-banner" class="promo-banner" role="region" aria-label="Promotional announcement">
+      <div class="container promo-banner__inner">
+        <p class="promo-banner__text">
+          Complimentary digital loom proof &amp; Pantone thread matching on every order
+          <span class="sep" aria-hidden="true">·</span>
+          <button type="button" id="open-promo-btn" class="promo-banner__cta">
+            First production run? Claim 15% off
+          </button>
+        </p>
+        <button
+          type="button"
+          id="dismiss-banner-btn"
+          class="promo-banner__close"
+          aria-label="Dismiss announcement"
+        >
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Three-Zone Top Navigation Bar -->
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a href="#top" class="brand-wordmark">LOOMCRAFT</a>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="#configure" class="site-nav__link">Configure</a>
+          <a href="#pricing-matrix" class="site-nav__link">Volume Pricing</a>
+          <a href="#specifications" class="site-nav__link">Specifications</a>
+          <a href="#related" class="site-nav__link">Related Trim</a>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            id="cart-open-btn"
+            class="cart-trigger"
+            aria-haspopup="dialog"
+            aria-controls="cart-drawer"
+          >
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M6 7H18L19 20H5L6 7Z"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M9 7V5.5C9 3.84 10.34 2.5 12 2.5C13.66 2.5 15 3.84 15 5.5V7"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+              />
+            </svg>
+            <span>Bag (<span id="header-cart-count" class="tabular-nums">0</span>)</span>
+          </button>
+          <button
+            type="button"
+            id="mobile-menu-btn"
+            class="mobile-menu-btn"
+            aria-expanded="false"
+            aria-controls="mobile-nav"
+            aria-label="Toggle navigation menu"
+          >
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 7H20M4 12H20M4 17H20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Navigation -->
+      <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden>
+        <div class="container mobile-nav__inner">
+          <a href="#configure" class="mobile-nav__link">Configure Labels</a>
+          <a href="#pricing-matrix" class="mobile-nav__link">Volume Pricing</a>
+          <a href="#specifications" class="mobile-nav__link">Specifications</a>
+          <a href="#related" class="mobile-nav__link">Related Trim</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="top">
+      <!-- Breadcrumb Trail -->
+      <div class="container breadcrumb-bar">
+        <nav aria-label="Breadcrumb" class="breadcrumb">
+          <a href="#top">Storefront</a>
+          <span class="sep" aria-hidden="true">/</span>
+          <a href="#related">Apparel Trim</a>
+          <span class="sep" aria-hidden="true">/</span>
+          <span aria-current="page">Custom Woven Logo Labels</span>
+        </nav>
+      </div>
+
+      <!-- Primary Product Detail & Configurator Split -->
+      <section id="configure" class="container pdp-grid">
+        <!-- Left Column: Sticky Gallery + Live Loom Simulator -->
+        <div class="pdp-media-col">
+          <div class="media-stage-card">
+            <div class="media-toolbar">
+              <div class="segmented-control" role="tablist" aria-label="Gallery view mode">
+                <button
+                  type="button"
+                  role="tab"
+                  id="tab-studio-gallery"
+                  class="segmented-btn is-active"
+                  aria-selected="true"
+                  data-view-mode="gallery"
+                >
+                  Studio Photography
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  id="tab-loom-preview"
+                  class="segmented-btn"
+                  aria-selected="false"
+                  data-view-mode="simulator"
+                >
+                  Live Loom Preview
+                </button>
+              </div>
+              <span id="stage-caption" class="stage-caption">End-Fold Damask · 100D Weave</span>
+            </div>
+
+            <!-- Photo Gallery Frame -->
+            <div id="studio-gallery-stage" class="gallery-stage">
+              <img
+                id="main-gallery-img"
+                src="./assets/images/gallery_damask_collar.jpg"
+                alt="Custom high-density damask woven neck label stitched into organic cotton sweatshirt collar"
+                class="gallery-main-img"
+                referrerpolicy="no-referrer"
+              />
+            </div>
+
+            <!-- Interactive Live Loom Preview Frame -->
+            <div id="loom-simulator-stage" class="simulator-stage" hidden>
+              <div class="simulator-workspace">
+                <div class="simulator-dims-top">
+                  <span id="sim-width-label" class="tabular-nums">2.25" W</span>
+                  <span class="sep" aria-hidden="true">·</span>
+                  <span id="sim-fold-badge">End Fold</span>
+                  <span class="sep" aria-hidden="true">·</span>
+                  <span id="sim-weave-badge">100D Damask</span>
+                </div>
+
+                <div class="simulator-garment-backdrop">
+                  <div class="simulator-stitch-row" aria-hidden="true"></div>
+
+                  <div id="sim-label-canvas" class="woven-label-mock" data-fold="end_fold">
+                    <div class="woven-fold-wing woven-fold-wing--left" aria-hidden="true"></div>
+                    <div class="woven-fold-wing woven-fold-wing--right" aria-hidden="true"></div>
+                    <div class="woven-fold-wing woven-fold-wing--top" aria-hidden="true"></div>
+                    <div class="woven-center-crease" aria-hidden="true"></div>
+                    <div class="woven-loop-arch" aria-hidden="true"></div>
+
+                    <div id="sim-artwork-slot" class="woven-artwork-slot"></div>
+                  </div>
+
+                  <div class="simulator-height-ruler" aria-hidden="true">
+                    <span id="sim-height-label" class="tabular-nums">0.75" H</span>
+                  </div>
+                </div>
+
+                <div class="simulator-footer-bar">
+                  <span id="sim-active-spec" class="tabular-nums">
+                    1.69 sq in · Natural Bone / Charcoal Thread
+                  </span>
+                  <button type="button" id="sim-reset-artwork-btn" class="text-link-btn">
+                    Reset to preset
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Gallery Thumbnails + Simulator Quick Button -->
+            <div class="gallery-thumbs" role="list" aria-label="Product gallery thumbnails">
+              <button
+                type="button"
+                class="thumb-btn is-active"
+                data-gallery-index="0"
+                aria-label="View photo 1: Damask neck label in sweatshirt"
+              >
+                <img
+                  src="./assets/images/gallery_damask_collar.jpg"
+                  alt="Damask neck label in sweatshirt"
+                  referrerpolicy="no-referrer"
+                />
+              </button>
+              <button
+                type="button"
+                class="thumb-btn"
+                data-gallery-index="1"
+                aria-label="View photo 2: End-fold woven label stack"
+              >
+                <img
+                  src="./assets/images/gallery_end_fold_stack.jpg"
+                  alt="End-fold woven label stack"
+                  referrerpolicy="no-referrer"
+                />
+              </button>
+              <button
+                type="button"
+                class="thumb-btn"
+                data-gallery-index="2"
+                aria-label="View photo 3: Center-fold denim hem tag"
+              >
+                <img
+                  src="./assets/images/gallery_denim_hem.jpg"
+                  alt="Center-fold denim hem tag"
+                  referrerpolicy="no-referrer"
+                />
+              </button>
+              <button
+                type="button"
+                class="thumb-btn"
+                data-gallery-index="3"
+                aria-label="View photo 4: Weaving thread cones"
+              >
+                <img
+                  src="./assets/images/gallery_thread_spools.jpg"
+                  alt="Weaving thread cones"
+                  referrerpolicy="no-referrer"
+                />
+              </button>
+              <button
+                type="button"
+                id="thumb-simulator-btn"
+                class="thumb-btn thumb-btn--sim"
+                aria-label="Open interactive live loom preview"
+              >
+                <span class="thumb-sim-label">Live Proof</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Manufacturing Trust Pillars -->
+          <div class="trust-grid" aria-label="Production guarantees">
+            <div class="trust-item">
+              <img src="./assets/images/icon_oeko_tex.svg" alt="" class="trust-icon" />
+              <div>
+                <p class="trust-title">OEKO-TEX® 100 Yarns</p>
+                <p class="trust-desc">Skin-safe, itch-free polyester &amp; satin threads</p>
+              </div>
+            </div>
+            <div class="trust-item">
+              <img src="./assets/images/icon_loom_density.svg" alt="" class="trust-icon" />
+              <div>
+                <p class="trust-title">100D Damask Density</p>
+                <p class="trust-desc">Crisp micro-lettering down to 1.2mm stroke</p>
+              </div>
+            </div>
+            <div class="trust-item">
+              <img src="./assets/images/icon_free_proof.svg" alt="" class="trust-icon" />
+              <div>
+                <p class="trust-title">Complimentary Loom Proof</p>
+                <p class="trust-desc">Physical or digital sew-out approval first</p>
+              </div>
+            </div>
+            <div class="trust-item">
+              <img src="./assets/images/icon_turnaround.svg" alt="" class="trust-icon" />
+              <div>
+                <p class="trust-title">Reliable Dispatch</p>
+                <p class="trust-desc">10–12 business days standard or 5–7 express</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Contiguous Product Purchase & Configurator Module -->
+        <div class="pdp-config-col">
+          <div class="product-header">
+            <div class="product-meta-line">
+              <span>SKU: cwl_woven_logo_labels</span>
+              <span class="sep" aria-hidden="true">·</span>
+              <span class="rating-inline">4.9 ★ (428 verified studio reviews)</span>
+            </div>
+            <h1 class="product-title">Custom Woven Logo Labels</h1>
+            <p class="product-subtitle">
+              Precision shuttle-loomed apparel labels engineered for necklines, side seams, and outerwear.
+              Configure your exact dimensions, fold geometry, and thread palette below.
+            </p>
+          </div>
+
+          <form id="label-config-form" class="config-stack" novalidate>
+            <!-- 1. Dimensions & Surface Area -->
+            <fieldset class="config-section">
+              <div class="section-head">
+                <legend class="section-title">01. Finished Size &amp; Surface Area</legend>
+                <span id="area-tier-readout" class="section-meta tabular-nums">
+                  1.69 sq in · Tier: 1.01 – 2.0 sq in
+                </span>
+              </div>
+
+              <div class="preset-size-row" id="size-preset-list" role="group" aria-label="Quick size presets">
+                <!-- Populated by js/app.js -->
+              </div>
+
+              <div class="dimension-inputs">
+                <label class="field-box" for="input-width">
+                  <span class="field-label">Finished Width (in)</span>
+                  <div class="input-unit-wrap">
+                    <input
+                      id="input-width"
+                      type="number"
+                      min="0.5"
+                      max="4.0"
+                      step="0.05"
+                      value="2.25"
+                      class="num-input tabular-nums"
+                    />
+                    <span class="unit-suffix">in</span>
+                  </div>
+                </label>
+
+                <label class="field-box" for="input-height">
+                  <span class="field-label">Finished Height (in)</span>
+                  <div class="input-unit-wrap">
+                    <input
+                      id="input-height"
+                      type="number"
+                      min="0.4"
+                      max="4.0"
+                      step="0.05"
+                      value="0.75"
+                      class="num-input tabular-nums"
+                    />
+                    <span class="unit-suffix">in</span>
+                  </div>
+                </label>
+
+                <div class="field-box field-box--readonly">
+                  <span class="field-label">Calculated Area</span>
+                  <div class="calc-area-val tabular-nums">
+                    <span id="calc-area-sqin">1.69</span> sq in
+                    <span class="calc-area-mm">(<span id="calc-area-mm">57 × 19</span> mm)</span>
+                  </div>
+                </div>
+              </div>
+              <p id="dimension-hint" class="field-hint">
+                Enter finished visible dimensions. Seam fold allowances are added automatically during weaving.
+              </p>
+            </fieldset>
+
+            <!-- 2. Weave Style -->
+            <fieldset class="config-section">
+              <div class="section-head">
+                <legend class="section-title">02. Weave Material &amp; Finish</legend>
+                <span id="selected-style-meta" class="section-meta">High-Density Damask</span>
+              </div>
+              <div id="weave-style-grid" class="option-grid-2" role="radiogroup" aria-label="Weave material">
+                <!-- Populated by js/app.js -->
+              </div>
+            </fieldset>
+
+            <!-- 3. Fold Style -->
+            <fieldset class="config-section">
+              <div class="section-head">
+                <legend class="section-title">03. Fold Geometry</legend>
+                <span id="selected-fold-meta" class="section-meta">End Fold</span>
+              </div>
+              <div id="fold-type-grid" class="fold-grid" role="radiogroup" aria-label="Fold type">
+                <!-- Populated by js/app.js -->
+              </div>
+            </fieldset>
+
+            <!-- 4. Backing & Turnaround -->
+            <fieldset class="config-section">
+              <div class="section-head">
+                <legend class="section-title">04. Backing &amp; Turnaround</legend>
+                <span id="selected-backing-meta" class="section-meta">Standard Sew-On</span>
+              </div>
+
+              <div id="backing-grid" class="option-grid-2" role="radiogroup" aria-label="Label backing">
+                <!-- Populated by js/app.js -->
+              </div>
+
+              <div class="subsection-spacer">
+                <span class="subsection-label">Production Speed</span>
+                <div id="turnaround-grid" class="option-grid-2" role="radiogroup" aria-label="Production turnaround">
+                  <!-- Populated by js/app.js -->
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- 5. Artwork & Thread Palette -->
+            <fieldset class="config-section">
+              <div class="section-head">
+                <legend class="section-title">05. Artwork &amp; Loom Palette</legend>
+                <span id="artwork-status-meta" class="section-meta">Preset: KAIRO &amp; CO.</span>
+              </div>
+
+              <!-- Upload Dropzone -->
+              <div id="artwork-dropzone" class="upload-dropzone">
+                <input
+                  id="artwork-file-input"
+                  type="file"
+                  accept=".png,.jpg,.jpeg,.svg,.webp,.pdf,.ai,.eps"
+                  class="sr-only"
+                />
+                <div class="upload-dropzone__content">
+                  <svg class="upload-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path
+                      d="M12 16V4M12 4L7.5 8.5M12 4L16.5 8.5"
+                      stroke="currentColor"
+                      stroke-width="1.75"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M4 16.5V18.5C4 19.6 4.9 20.5 6 20.5H18C19.1 20.5 20 19.6 20 18.5V16.5"
+                      stroke="currentColor"
+                      stroke-width="1.75"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                  <div class="upload-text">
+                    <p class="upload-headline">
+                      <button type="button" id="trigger-upload-btn" class="text-link-btn">
+                        Upload your label artwork
+                      </button>
+                      <span>or drag &amp; drop a file here</span>
+                    </p>
+                    <p class="upload-sub">
+                      Supports PNG, JPG, SVG (live loom preview) or AI, EPS, PDF (simulated preflight)
+                    </p>
+                  </div>
+                </div>
+                <div id="uploaded-file-summary" class="uploaded-file-summary" hidden>
+                  <div class="uploaded-file-info">
+                    <strong id="uploaded-filename">logo.svg</strong>
+                    <span id="uploaded-filesize" class="tabular-nums">24 KB</span>
+                  </div>
+                  <button type="button" id="clear-upload-btn" class="text-link-btn">Remove</button>
+                </div>
+              </div>
+
+              <!-- Static Sample Artwork Presets -->
+              <div class="subsection-spacer">
+                <span class="subsection-label">Or test with a static sample preset</span>
+                <div id="sample-preset-grid" class="preset-art-grid">
+                  <!-- Populated by js/app.js -->
+                </div>
+              </div>
+
+              <!-- Ground & Thread Color Swatches -->
+              <div class="swatch-split">
+                <div>
+                  <span class="subsection-label">
+                    Label Ground: <strong id="ground-color-name">Natural Bone</strong>
+                  </span>
+                  <div id="ground-swatch-row" class="swatch-row" role="radiogroup" aria-label="Label ground color">
+                    <!-- Populated by js/app.js -->
+                  </div>
+                </div>
+                <div>
+                  <span class="subsection-label">
+                    Thread Ink: <strong id="thread-color-name">Charcoal Thread</strong>
+                  </span>
+                  <div id="thread-swatch-row" class="swatch-row" role="radiogroup" aria-label="Thread color">
+                    <!-- Populated by js/app.js -->
+                  </div>
+                </div>
+              </div>
+
+              <div class="subsection-spacer">
+                <label class="field-label" for="input-custom-notes">
+                  Optional Custom Text / Pantone Notes
+                </label>
+                <input
+                  id="input-custom-notes"
+                  type="text"
+                  maxlength="120"
+                  placeholder="e.g. Match Pantone 432 C background, weave batch #08"
+                  class="text-input"
+                />
+              </div>
+            </fieldset>
+
+            <!-- 6. Quantity Break Selector -->
+            <fieldset class="config-section">
+              <div class="section-head">
+                <legend class="section-title">06. Order Quantity</legend>
+                <span id="savings-readout" class="section-meta tabular-nums">Save 32% per label</span>
+              </div>
+              <div id="quantity-grid" class="qty-grid" role="radiogroup" aria-label="Order quantity">
+                <!-- Populated by js/app.js -->
+              </div>
+            </fieldset>
+
+            <!-- Contiguous Purchase Summary Box -->
+            <div class="purchase-summary-box">
+              <div class="summary-rows">
+                <div class="summary-row">
+                  <span>Configured Specification</span>
+                  <span id="summary-spec-line" class="summary-val-muted">
+                    100 × Damask · End Fold · 2.25"×0.75"
+                  </span>
+                </div>
+                <div class="summary-row">
+                  <span>Unit Price</span>
+                  <span id="summary-unit-price" class="tabular-nums">$0.84 / label</span>
+                </div>
+                <div id="summary-promo-row" class="summary-row summary-row--discount" hidden>
+                  <span>Promo (<span id="summary-promo-code">LOOM15</span> · 15% off)</span>
+                  <span id="summary-promo-amount" class="tabular-nums">-$12.60</span>
+                </div>
+                <div class="summary-row summary-row--total">
+                  <span>Estimated Subtotal</span>
+                  <span id="summary-total-price" class="total-figure tabular-nums">$84.00</span>
+                </div>
+              </div>
+
+              <div class="purchase-actions">
+                <button type="submit" id="add-to-bag-btn" class="btn-primary-buy">
+                  Add <span id="cta-qty-label" class="tabular-nums">100</span> Custom Labels to Bag —
+                  <span id="cta-total-label" class="tabular-nums">$84.00</span>
+                </button>
+              </div>
+              <p class="purchase-footnote">
+                Free digital sew-out proof sent prior to loom setup · No payment charged in static preview
+              </p>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Section 2: Interactive Surface Area × Quantity Pricing Matrix -->
+      <section id="pricing-matrix" class="section-banded">
+        <div class="container">
+          <div class="section-intro">
+            <div>
+              <h2 class="section-heading">Surface Area &amp; Volume Pricing Matrix</h2>
+              <p class="section-lead">
+                Base pricing for High-Density Damask with Standard Sew-On backing. Click any cell in the
+                table to apply that area tier and quantity directly to your configuration.
+              </p>
+            </div>
+            <div class="matrix-toggle-note tabular-nums">
+              Active Tier: <strong id="matrix-active-label">1.01 – 2.0 sq in · 100 pcs</strong>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="pricing-table" aria-label="Surface area and quantity pricing matrix">
+              <thead>
+                <tr id="pricing-table-head">
+                  <th>Label Surface Area</th>
+                  <!-- Quantities populated by js/app.js -->
+                </tr>
+              </thead>
+              <tbody id="pricing-table-body">
+                <!-- Rows populated by js/app.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Technical Specifications & Artwork Prep Guide -->
+      <section id="specifications" class="container section-block">
+        <div class="specs-layout">
+          <div class="specs-panel">
+            <h2 class="section-heading">Woven Label Specifications</h2>
+            <p class="section-lead">
+              Built on Swiss Muller shuttle looms for dense, crisp edges and zero skin irritation.
+            </p>
+            <dl class="spec-list">
+              <div class="spec-item">
+                <dt>Yarn Construction</dt>
+                <dd>100-Denier micro-filament polyester (Damask) or 50D Satin warp</dd>
+              </div>
+              <div class="spec-item">
+                <dt>Color Capacity</dt>
+                <dd>Up to 8 distinct Pantone-matched weave colors per label included</dd>
+              </div>
+              <div class="spec-item">
+                <dt>Edge Finishing</dt>
+                <dd>Ultrasonic soft-cut perimeter prevents fraying and collar scratch</dd>
+              </div>
+              <div class="spec-item">
+                <dt>Fold Allowance</dt>
+                <dd>+0.25" added to each tucked end (End Fold) or 0.18" top tuck (Manhattan)</dd>
+              </div>
+              <div class="spec-item">
+                <dt>Wash Durability</dt>
+                <dd>Tested to 100+ commercial 60°C wash cycles with zero color bleed</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div id="artwork-guide" class="specs-panel">
+            <h2 class="section-heading">Artwork &amp; Loom Proof Checklist</h2>
+            <p class="section-lead">
+              Every order includes a complimentary loom setup check before production begins.
+            </p>
+            <ol class="guide-steps">
+              <li>
+                <strong>Minimum Stroke Weight:</strong> Keep fine serif hairlines and small text at least
+                0.35mm (1 pt) thick and body lettering ≥ 1.6mm tall for sharp thread definition.
+              </li>
+              <li>
+                <strong>Vector or High-Res Files:</strong> Supply AI, EPS, SVG, or 600 DPI PNG artwork.
+                Convert all fonts to outlines before exporting.
+              </li>
+              <li>
+                <strong>Seam Safe Zone:</strong> Keep logos at least 3mm away from stitch lines or fold
+                creases so lettering remains fully visible once sewn.
+              </li>
+              <li>
+                <strong>Proof Approval:</strong> Within 24 hours of order placement, inspect and approve
+                your physical sew-out photo before full loom run.
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Related Garment Trim Grid -->
+      <section id="related" class="section-banded">
+        <div class="container">
+          <div class="section-intro">
+            <div>
+              <h2 class="section-heading">Pair With Complementary Trim</h2>
+              <p class="section-lead">
+                Coordinate neck labels, compliance care tags, and retail hang tags in one production run.
+              </p>
+            </div>
+          </div>
+          <div id="related-products-grid" class="related-grid">
+            <!-- Populated by js/app.js -->
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Clean Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand-col">
+          <span class="footer-wordmark">LOOMCRAFT</span>
+          <p class="footer-note">
+            Precision custom woven apparel labels and garment trim. Static product configurator demo —
+            all pricing matrices, artwork previews, and cart states run locally in your browser.
+          </p>
+        </div>
+        <div class="footer-links-col">
+          <a href="#configure">Label Configurator</a>
+          <a href="#pricing-matrix">Pricing Matrix</a>
+          <a href="#specifications">Loom Specs</a>
+          <button type="button" id="footer-promo-btn" class="footer-link-btn">
+            First-Order 15% Code
+          </button>
+        </div>
+        <div class="footer-legal">
+          <span>© 2026 Loomcraft Labels</span>
+          <span class="sep" aria-hidden="true">·</span>
+          <span>OEKO-TEX® Standard 100 Compliant</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Mobile Sticky Quick-Buy Bar (kept strictly <= 56px so aggregate mobile sticky < 15% vh) -->
+    <div id="mobile-sticky-bar" class="mobile-sticky-bar">
+      <div class="mobile-sticky-bar__info">
+        <span id="mobile-bar-qty" class="tabular-nums">100 pcs</span>
+        <strong id="mobile-bar-total" class="tabular-nums">$84.00</strong>
+      </div>
+      <button type="button" id="mobile-add-btn" class="mobile-sticky-bar__btn">
+        Add to Bag
+      </button>
+    </div>
+
+    <!-- Slide-Over Cart & Simulated Checkout Drawer -->
+    <div id="cart-backdrop" class="drawer-backdrop" hidden></div>
+    <aside
+      id="cart-drawer"
+      class="cart-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="cart-drawer-title"
+      hidden
+    >
+      <div class="cart-drawer__header">
+        <div>
+          <h2 id="cart-drawer-title" class="cart-drawer__title">Your Production Bag</h2>
+          <p class="cart-drawer__sub">Complimentary digital loom proof included</p>
+        </div>
+        <button type="button" id="cart-close-btn" class="icon-close-btn" aria-label="Close bag">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+
+      <div id="cart-drawer-body" class="cart-drawer__body">
+        <!-- Empty state -->
+        <div id="cart-empty-state" class="cart-empty">
+          <p class="cart-empty__title">Your bag is currently empty</p>
+          <p class="cart-empty__desc">
+            Configure your custom woven label dimensions, fold style, and artwork on the page to add a
+            run.
+          </p>
+          <button type="button" id="cart-empty-cta" class="btn-secondary">
+            Return to Configurator
+          </button>
+        </div>
+
+        <!-- Cart items list -->
+        <div id="cart-items-list" class="cart-items-list" hidden></div>
+
+        <!-- Order Confirmation Receipt (shown after simulated checkout) -->
+        <div id="order-confirmation-panel" class="order-confirmation" hidden>
+          <div class="order-conf-badge">Order Confirmed</div>
+          <h3 id="order-conf-id" class="order-conf-title tabular-nums">Order #CWL-1042 Confirmed</h3>
+          <p class="order-conf-copy">
+            Your simulated production order and artwork spec sheet have been queued. A loom proof
+            summary is ready below.
+          </p>
+          <div id="order-conf-summary" class="order-conf-receipt"></div>
+          <div class="order-conf-actions">
+            <button type="button" id="download-spec-btn" class="btn-secondary">
+              Download JSON Spec
+            </button>
+            <button type="button" id="start-new-order-btn" class="btn-primary-buy">
+              Configure Another Label
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="cart-drawer-footer" class="cart-drawer__footer" hidden>
+        <!-- Promo Code Input -->
+        <div class="promo-input-row">
+          <label for="promo-code-input" class="sr-only">Promo code</label>
+          <input
+            id="promo-code-input"
+            type="text"
+            placeholder="Promo code (try LOOM15)"
+            class="promo-input"
+          />
+          <button type="button" id="apply-promo-btn" class="btn-secondary">Apply</button>
+        </div>
+        <p id="promo-feedback" class="promo-feedback" aria-live="polite"></p>
+
+        <!-- Totals -->
+        <div class="cart-totals">
+          <div class="cart-total-row">
+            <span>Subtotal</span>
+            <span id="cart-subtotal" class="tabular-nums">$0.00</span>
+          </div>
+          <div id="cart-discount-row" class="cart-total-row cart-total-row--discount" hidden>
+            <span>Discount (<span id="cart-discount-code">LOOM15</span>)</span>
+            <span id="cart-discount-val" class="tabular-nums">-$0.00</span>
+          </div>
+          <div class="cart-total-row">
+            <span>Digital Loom Proof</span>
+            <span>Complimentary</span>
+          </div>
+          <div class="cart-total-row cart-total-row--grand">
+            <span>Estimated Total</span>
+            <span id="cart-grand-total" class="tabular-nums">$0.00</span>
+          </div>
+        </div>
+
+        <!-- Simulated Checkout Form -->
+        <form id="checkout-sim-form" class="checkout-sim-form" hidden>
+          <h3 class="checkout-sim-heading">Production &amp; Proof Contact</h3>
+          <div class="checkout-fields">
+            <input
+              id="checkout-name"
+              type="text"
+              required
+              placeholder="Full Name"
+              class="text-input"
+            />
+            <input
+              id="checkout-brand"
+              type="text"
+              required
+              placeholder="Brand or Studio Name"
+              class="text-input"
+            />
+            <input
+              id="checkout-email"
+              type="email"
+              required
+              placeholder="Email for Loom Proof"
+              class="text-input"
+            />
+          </div>
+          <button type="submit" class="btn-primary-buy">
+            Submit Simulated Order
+          </button>
+        </form>
+
+        <button type="button" id="proceed-checkout-btn" class="btn-primary-buy">
+          Proceed to Proof &amp; Order Summary
+        </button>
+      </div>
+    </aside>
+
+    <!-- First-Order Promo Modal -->
+    <div id="promo-modal-backdrop" class="modal-backdrop" hidden></div>
+    <div
+      id="promo-modal"
+      class="promo-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="promo-modal-title"
+      hidden
+    >
+      <button type="button" id="promo-modal-close" class="icon-close-btn promo-modal__close" aria-label="Close offer">
+        <span aria-hidden="true">&times;</span>
+      </button>
+      <span class="promo-modal__kicker">First Production Run Offer</span>
+      <h2 id="promo-modal-title" class="promo-modal__title">Take 15% off your first woven label run</h2>
+      <p class="promo-modal__copy">
+        Apply code <strong>LOOM15</strong> to any order of 100 or more custom woven labels. Includes
+        complimentary Pantone thread matching and digital sew-out proofing.
+      </p>
+      <div class="promo-code-box">
+        <code id="modal-promo-code" class="promo-code-value">LOOM15</code>
+        <button type="button" id="apply-modal-promo-btn" class="btn-primary-buy">
+          Apply Code &amp; Continue
+        </button>
+      </div>
+      <p class="promo-modal__fine">Valid on orders of 100+ labels. Simulated locally in browser.</p>
+    </div>
+
+    <!-- Live Region for Toast Feedback -->
+    <div id="toast-region" class="toast-region" aria-live="polite"></div>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "Loomcraft Labels — Custom Woven Labels",
+  "description": "Precision custom damask woven labels, satin garment tags, and bespoke apparel branding configured online with live loom proof previews and volume pricing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
