@@ -817,6 +817,7 @@
   }
 
   function renderSummary() {
+    if (!el.configForm) return;
     const pricing = calculateConfigPricing();
     const widthMm = Math.round(state.width * 25.4);
     const heightMm = Math.round(state.height * 25.4);
@@ -1248,36 +1249,66 @@
      Event Wiring
      ------------------------------------------------------------------------ */
 
-  function bindEvents() {
+  function bindSharedEvents() {
     // Banner & Promo Modal
-    el.dismissBannerBtn.addEventListener('click', function () {
-      el.promoBanner.hidden = true;
-    });
-    el.openPromoBtn.addEventListener('click', openPromoModal);
-    el.footerPromoBtn.addEventListener('click', openPromoModal);
-    el.promoModalClose.addEventListener('click', closePromoModal);
-    el.promoModalBackdrop.addEventListener('click', closePromoModal);
-    el.applyModalPromoBtn.addEventListener('click', function () {
-      applyPromoCode(state.data.promo.code);
-      el.promoCodeInput.value = state.data.promo.code;
-      closePromoModal();
-      showToast('Promo code ' + state.data.promo.code + ' applied (15% off 100+ labels)');
-    });
+    if (el.dismissBannerBtn && el.promoBanner) {
+      el.dismissBannerBtn.addEventListener('click', function () {
+        el.promoBanner.hidden = true;
+      });
+    }
+    if (el.openPromoBtn) {
+      el.openPromoBtn.addEventListener('click', openPromoModal);
+    }
+    if (el.footerPromoBtn) {
+      el.footerPromoBtn.addEventListener('click', openPromoModal);
+    }
+    if (el.promoModalClose) {
+      el.promoModalClose.addEventListener('click', closePromoModal);
+    }
+    if (el.promoModalBackdrop) {
+      el.promoModalBackdrop.addEventListener('click', closePromoModal);
+    }
+    if (el.applyModalPromoBtn) {
+      el.applyModalPromoBtn.addEventListener('click', function () {
+        applyPromoCode(state.data.promo.code);
+        if (el.promoCodeInput) {
+          el.promoCodeInput.value = state.data.promo.code;
+        }
+        closePromoModal();
+        showToast('Promo code ' + state.data.promo.code + ' applied (15% off 100+ labels)');
+      });
+    }
 
     // Mobile Menu
-    el.mobileMenuBtn.addEventListener('click', function () {
-      const isHidden = el.mobileNav.hidden;
-      el.mobileNav.hidden = !isHidden;
-      el.mobileMenuBtn.setAttribute('aria-expanded', String(isHidden));
-    });
-
-    document.querySelectorAll('.mobile-nav__link').forEach(function (link) {
-      link.addEventListener('click', function () {
-        el.mobileNav.hidden = true;
-        el.mobileMenuBtn.setAttribute('aria-expanded', 'false');
+    if (el.mobileMenuBtn && el.mobileNav) {
+      el.mobileMenuBtn.addEventListener('click', function () {
+        const isHidden = el.mobileNav.hidden;
+        el.mobileNav.hidden = !isHidden;
+        el.mobileMenuBtn.setAttribute('aria-expanded', String(isHidden));
       });
-    });
 
+      document.querySelectorAll('.mobile-nav__link').forEach(function (link) {
+        link.addEventListener('click', function () {
+          el.mobileNav.hidden = true;
+          el.mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+
+    // Cart Drawer Controls
+    if (el.cartOpenBtn) el.cartOpenBtn.addEventListener('click', openCartDrawer);
+    if (el.cartCloseBtn) el.cartCloseBtn.addEventListener('click', closeCartDrawer);
+    if (el.cartBackdrop) el.cartBackdrop.addEventListener('click', closeCartDrawer);
+    if (el.cartEmptyCta) el.cartEmptyCta.addEventListener('click', closeCartDrawer);
+
+    if (el.applyPromoBtn && el.promoCodeInput) {
+      el.applyPromoBtn.addEventListener('click', function () {
+        applyPromoCode(el.promoCodeInput.value);
+      });
+    }
+  }
+
+  function bindConfiguratorEvents() {
     // Gallery Mode & Thumbnails
     el.tabStudioGallery.addEventListener('click', function () {
       setGalleryViewMode('gallery');
@@ -1371,19 +1402,127 @@
       addCurrentConfigToCart();
     });
 
-    el.mobileAddBtn.addEventListener('click', function () {
-      addCurrentConfigToCart();
+    if (el.mobileAddBtn) {
+      el.mobileAddBtn.addEventListener('click', function () {
+        addCurrentConfigToCart();
+      });
+    }
+  }
+
+  function bindContactPageEvents() {
+    const contactForm = document.getElementById('contact-inquiry-form');
+    if (!contactForm) return;
+
+    const topicButtons = document.querySelectorAll('#contact-topic-grid .choice-card');
+    const nameInput = document.getElementById('contact-name');
+    const brandInput = document.getElementById('contact-brand');
+    const emailInput = document.getElementById('contact-email');
+    const volumeSelect = document.getElementById('contact-volume');
+    const specInput = document.getElementById('contact-spec');
+    const messageInput = document.getElementById('contact-message');
+    const errorBox = document.getElementById('contact-form-error');
+    const confPanel = document.getElementById('contact-confirmation-panel');
+    const confId = document.getElementById('contact-conf-id');
+    const confSummary = document.getElementById('contact-conf-summary');
+    const downloadBtn = document.getElementById('download-inquiry-btn');
+    const newInquiryBtn = document.getElementById('new-inquiry-btn');
+
+    let selectedTopic = 'Custom Label Quote';
+    let lastInquiry = null;
+
+    topicButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        topicButtons.forEach(function (b) {
+          b.classList.remove('is-active');
+          b.setAttribute('aria-checked', 'false');
+        });
+        btn.classList.add('is-active');
+        btn.setAttribute('aria-checked', 'true');
+        selectedTopic = btn.getAttribute('data-topic') || 'Custom Label Quote';
+      });
     });
 
-    // Cart Drawer Controls
-    el.cartOpenBtn.addEventListener('click', openCartDrawer);
-    el.cartCloseBtn.addEventListener('click', closeCartDrawer);
-    el.cartBackdrop.addEventListener('click', closeCartDrawer);
-    el.cartEmptyCta.addEventListener('click', closeCartDrawer);
+    contactForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      errorBox.hidden = true;
 
-    el.applyPromoBtn.addEventListener('click', function () {
-      applyPromoCode(el.promoCodeInput.value);
+      const nameVal = nameInput.value.trim();
+      const brandVal = brandInput.value.trim();
+      const emailVal = emailInput.value.trim();
+      const messageVal = messageInput.value.trim();
+
+      if (!nameVal || !brandVal || !emailVal || !messageVal) {
+        errorBox.textContent =
+          'Please fill in your name, brand/studio, email address, and project details.';
+        errorBox.hidden = false;
+        return;
+      }
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+        errorBox.textContent = 'Please enter a valid work email address.';
+        errorBox.hidden = false;
+        return;
+      }
+
+      const ticketId = 'INQ-' + Math.floor(1000 + Math.random() * 9000);
+      lastInquiry = {
+        ticketId: ticketId,
+        submittedAt: new Date().toISOString(),
+        topic: selectedTopic,
+        name: nameVal,
+        brand: brandVal,
+        email: emailVal,
+        estimatedQuantity: volumeSelect.value,
+        targetSpecification: specInput.value.trim() || 'Not specified',
+        message: messageVal,
+      };
+
+      confId.textContent = 'Ticket #' + ticketId + ' Received';
+      confSummary.textContent = '';
+
+      const lines = [
+        'Topic: ' + lastInquiry.topic,
+        'Contact: ' + lastInquiry.name + ' · ' + lastInquiry.brand + ' (' + lastInquiry.email + ')',
+        'Quantity: ' + lastInquiry.estimatedQuantity,
+        'Target Spec: ' + lastInquiry.targetSpecification,
+      ];
+
+      lines.forEach(function (line, i) {
+        const p = document.createElement('p');
+        p.style.margin = i === lines.length - 1 ? '0' : '0 0 6px';
+        p.textContent = line;
+        confSummary.appendChild(p);
+      });
+
+      contactForm.hidden = true;
+      confPanel.hidden = false;
+      showToast('Studio inquiry #' + ticketId + ' logged');
     });
+
+    downloadBtn.addEventListener('click', function () {
+      if (!lastInquiry) return;
+      const blob = new Blob([JSON.stringify(lastInquiry, null, 2)], {
+        type: 'application/json',
+      });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = lastInquiry.ticketId.toLowerCase() + '-inquiry.json';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    newInquiryBtn.addEventListener('click', function () {
+      contactForm.reset();
+      errorBox.hidden = true;
+      confPanel.hidden = true;
+      contactForm.hidden = false;
+    });
+  }
+
+  function bindCartAndGlobalEvents() {
 
     el.proceedCheckoutBtn.addEventListener('click', function () {
       el.proceedCheckoutBtn.hidden = true;
@@ -1481,12 +1620,22 @@
         throw new Error('Failed to load pricing matrix');
       }
       state.data = await response.json();
-      await preloadPresetSvgs();
-      bindEvents();
-      updateAll();
+
+      bindSharedEvents();
+      bindCartAndGlobalEvents();
+
+      if (el.configForm) {
+        await preloadPresetSvgs();
+        bindConfiguratorEvents();
+        updateAll();
+      }
+      if (el.relatedProductsGrid) {
+        renderRelatedProducts();
+      }
+      bindContactPageEvents();
       renderCart();
 
-      if (state.appliedPromo) {
+      if (state.appliedPromo && el.promoCodeInput) {
         el.promoCodeInput.value = state.appliedPromo.code;
       }
     } catch (err) {

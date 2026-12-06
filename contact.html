@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact Us — Loomcraft Labels</title>
+    <meta
+      name="description"
+      content="Speak with Loomcraft Labels specialists for custom woven label quotes, Pantone thread matching, artwork preflight checks, or physical swatch kits."
+    />
+    <meta property="og:title" content="Contact Us — Loomcraft Labels" />
+    <meta
+      property="og:description"
+      content="Custom woven label production support, artwork preflight assistance, and sample swatch requests."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="./css/styles.css" />
+    <script src="./js/app.js" defer></script>
+  </head>
+  <body>
+    <!-- Dismissible Slim Announcement Bar -->
+    <div id="promo-banner" class="promo-banner" role="region" aria-label="Promotional announcement">
+      <div class="container promo-banner__inner">
+        <p class="promo-banner__text">
+          Complimentary digital loom proof &amp; Pantone thread matching on every order
+          <span class="sep" aria-hidden="true">·</span>
+          <button type="button" id="open-promo-btn" class="promo-banner__cta">
+            First production run? Claim 15% off
+          </button>
+        </p>
+        <button
+          type="button"
+          id="dismiss-banner-btn"
+          class="promo-banner__close"
+          aria-label="Dismiss announcement"
+        >
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Three-Zone Top Navigation Bar -->
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a href="./index.html" class="brand-wordmark">LOOMCRAFT</a>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="./index.html#configure" class="site-nav__link">Configure</a>
+          <a href="./index.html#pricing-matrix" class="site-nav__link">Volume Pricing</a>
+          <a href="./index.html#specifications" class="site-nav__link">Specifications</a>
+          <a href="./index.html#related" class="site-nav__link">Related Trim</a>
+          <a href="./contact.html" class="site-nav__link is-current" aria-current="page">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            id="cart-open-btn"
+            class="cart-trigger"
+            aria-haspopup="dialog"
+            aria-controls="cart-drawer"
+          >
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M6 7H18L19 20H5L6 7Z"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M9 7V5.5C9 3.84 10.34 2.5 12 2.5C13.66 2.5 15 3.84 15 5.5V7"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+              />
+            </svg>
+            <span>Bag (<span id="header-cart-count" class="tabular-nums">0</span>)</span>
+          </button>
+          <button
+            type="button"
+            id="mobile-menu-btn"
+            class="mobile-menu-btn"
+            aria-expanded="false"
+            aria-controls="mobile-nav"
+            aria-label="Toggle navigation menu"
+          >
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 7H20M4 12H20M4 17H20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Navigation -->
+      <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden>
+        <div class="container mobile-nav__inner">
+          <a href="./index.html#configure" class="mobile-nav__link">Configure Labels</a>
+          <a href="./index.html#pricing-matrix" class="mobile-nav__link">Volume Pricing</a>
+          <a href="./index.html#specifications" class="mobile-nav__link">Specifications</a>
+          <a href="./index.html#related" class="mobile-nav__link">Related Trim</a>
+          <a href="./contact.html" class="mobile-nav__link" aria-current="page">Contact Us</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="top">
+      <!-- Breadcrumb Trail -->
+      <div class="container breadcrumb-bar">
+        <nav aria-label="Breadcrumb" class="breadcrumb">
+          <a href="./index.html">Storefront</a>
+          <span class="sep" aria-hidden="true">/</span>
+          <span aria-current="page">Contact Us</span>
+        </nav>
+      </div>
+
+      <!-- Two-Column Contact & Production Desk Layout -->
+      <section class="container contact-grid">
+        <!-- Left Column: Studio Channels, Thread Match Visual & Quick FAQ -->
+        <div class="contact-info-col">
+          <div class="contact-header">
+            <div class="product-meta-line">
+              <span>Production Desk</span>
+              <span class="sep" aria-hidden="true">·</span>
+              <span>Mon–Fri, 8:30 AM – 6:00 PM EST</span>
+            </div>
+            <h1 class="product-title">Speak With a Loom Specialist</h1>
+            <p class="product-subtitle">
+              Need help matching custom Pantone thread codes, preparing complex serif artwork for
+              100D damask weaving, or requesting a physical swatch kit? Reach our mill team directly.
+            </p>
+          </div>
+
+          <dl class="spec-list contact-channels">
+            <div class="spec-item">
+              <dt>Artwork &amp; Loom Proofs</dt>
+              <dd>
+                <strong>proofs@loomcraftlabels.example</strong>
+                <span class="channel-note">Preflight checks &amp; stroke width review</span>
+              </dd>
+            </div>
+            <div class="spec-item">
+              <dt>Wholesale &amp; Bulk Runs</dt>
+              <dd>
+                <strong>quotes@loomcraftlabels.example</strong>
+                <span class="channel-note">Custom quotes for 5,000+ units &amp; multi-SKU runs</span>
+              </dd>
+            </div>
+            <div class="spec-item">
+              <dt>Studio Mill Address</dt>
+              <dd>
+                <strong>248 Mercer Mill Road, Suite 4B</strong>
+                <span class="channel-note">Providence, RI 02903 · By appointment</span>
+              </dd>
+            </div>
+            <div class="spec-item">
+              <dt>Average Response</dt>
+              <dd>
+                <strong class="tabular-nums">Under 4 business hours</strong>
+                <span class="channel-note">Includes complimentary digital sew-out guidance</span>
+              </dd>
+            </div>
+          </dl>
+
+          <figure class="contact-media-card">
+            <img
+              src="./assets/images/gallery_thread_spools.jpg"
+              alt="Polyester weaving thread cones and custom woven garment labels on stone workbench"
+              class="contact-media-img"
+              referrerpolicy="no-referrer"
+            />
+            <figcaption class="contact-media-caption">
+              Physical swatch kits include 100D Damask, Woven Satin, and Vintage Taffeta samples with
+              all six fold finishes.
+            </figcaption>
+          </figure>
+
+          <div class="contact-faq-block">
+            <h2 class="contact-faq-heading">Common Production Questions</h2>
+            <details class="faq-item" open>
+              <summary>What is the minimum order quantity for custom woven labels?</summary>
+              <p>
+                Our standard custom damask, satin, and taffeta runs start at 50 labels per design.
+                Volume price breaks apply automatically at 100, 250, 500, 1,000, 2,500, and 5,000
+                units.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary>Can I request a physical sew-out photo before mass weaving?</summary>
+              <p>
+                Yes. Every production order receives a high-resolution loom sew-out proof before we
+                run the full batch so you can verify thread colors, border crispness, and fold
+                placement.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary>Do you accept un-outlined logos or hand sketches?</summary>
+              <p>
+                Vector AI, EPS, SVG, and 600 DPI PNG files give the fastest turnaround, but you can
+                attach rough sketches or PDFs via the inquiry form and our preflight team will convert
+                them for weaving.
+              </p>
+            </details>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive Inquiry & Sample Kit Form -->
+        <div class="contact-form-col">
+          <div class="contact-form-card">
+            <div class="contact-form-head">
+              <h2 class="section-heading">Send a Studio Inquiry</h2>
+              <p class="section-lead">
+                Tell us about your label dimensions, weave finish, or sample kit request.
+              </p>
+            </div>
+
+            <form id="contact-inquiry-form" class="contact-form" novalidate>
+              <!-- Inquiry Topic -->
+              <fieldset class="contact-fieldset">
+                <legend class="field-label">01. How can we help?</legend>
+                <div class="topic-grid" id="contact-topic-grid" role="radiogroup" aria-label="Inquiry topic">
+                  <button type="button" class="choice-card is-active" role="radio" aria-checked="true" data-topic="Custom Label Quote">
+                    <span class="choice-card__name">Custom Label Quote</span>
+                    <span class="choice-card__sub">Pricing for custom sizes or 5,000+ units</span>
+                  </button>
+                  <button type="button" class="choice-card" role="radio" aria-checked="false" data-topic="Artwork & Proof Check">
+                    <span class="choice-card__name">Artwork &amp; Proof Check</span>
+                    <span class="choice-card__sub">Verify fine lettering or Pantone matching</span>
+                  </button>
+                  <button type="button" class="choice-card" role="radio" aria-checked="false" data-topic="Request Sample Swatch Kit">
+                    <span class="choice-card__name">Request Sample Kit</span>
+                    <span class="choice-card__sub">Physical Damask, Satin &amp; Fold samples</span>
+                  </button>
+                  <button type="button" class="choice-card" role="radio" aria-checked="false" data-topic="Production Order Status">
+                    <span class="choice-card__name">Order Status</span>
+                    <span class="choice-card__sub">Check loom queue or shipping ETA</span>
+                  </button>
+                </div>
+              </fieldset>
+
+              <div class="contact-fields-grid">
+                <div class="field-group">
+                  <label class="field-label" for="contact-name">Full Name</label>
+                  <input
+                    id="contact-name"
+                    type="text"
+                    required
+                    placeholder="Maya Lin"
+                    class="text-input"
+                  />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="contact-brand">Brand or Studio Name</label>
+                  <input
+                    id="contact-brand"
+                    type="text"
+                    required
+                    placeholder="Kairo & Co. Apparel"
+                    class="text-input"
+                  />
+                </div>
+              </div>
+
+              <div class="contact-fields-grid">
+                <div class="field-group">
+                  <label class="field-label" for="contact-email">Work Email</label>
+                  <input
+                    id="contact-email"
+                    type="email"
+                    required
+                    placeholder="maya@kairoapparel.com"
+                    class="text-input"
+                  />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="contact-volume">Estimated Quantity</label>
+                  <select id="contact-volume" class="text-input">
+                    <option value="50 - 250 labels">50 – 250 labels</option>
+                    <option value="500 - 1,000 labels" selected>500 – 1,000 labels</option>
+                    <option value="2,500 - 5,000+ labels">2,500 – 5,000+ labels</option>
+                    <option value="Sample Swatch Kit Only">Sample Swatch Kit Only</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="contact-spec">
+                  Target Label Size &amp; Fold <span class="label-opt">(Optional)</span>
+                </label>
+                <input
+                  id="contact-spec"
+                  type="text"
+                  maxlength="120"
+                  placeholder='e.g. 2.25" × 0.75" End Fold in Natural Bone / Charcoal'
+                  class="text-input"
+                />
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="contact-message">Project Details or Question</label>
+                <textarea
+                  id="contact-message"
+                  rows="4"
+                  required
+                  placeholder="Share garment type, target launch date, Pantone codes, or any questions for our loom team..."
+                  class="text-input text-area"
+                ></textarea>
+              </div>
+
+              <p id="contact-form-error" class="form-error-msg" role="alert" hidden></p>
+
+              <button type="submit" id="contact-submit-btn" class="btn-primary-buy">
+                Send Studio Inquiry
+              </button>
+              <p class="purchase-footnote">
+                Static site preview — inquiries are logged locally in your browser with a downloadable
+                reference summary.
+              </p>
+            </form>
+
+            <!-- Simulated Submission Receipt -->
+            <div id="contact-confirmation-panel" class="order-confirmation" hidden>
+              <div class="order-conf-badge">Inquiry Logged</div>
+              <h3 id="contact-conf-id" class="order-conf-title tabular-nums">
+                Ticket #INQ-1042 Received
+              </h3>
+              <p class="order-conf-copy">
+                Your simulated message has been recorded locally. Our loom team summary is ready below.
+              </p>
+              <div id="contact-conf-summary" class="order-conf-receipt"></div>
+              <div class="order-conf-actions">
+                <button type="button" id="download-inquiry-btn" class="btn-secondary">
+                  Download Inquiry Summary (JSON)
+                </button>
+                <button type="button" id="new-inquiry-btn" class="btn-primary-buy">
+                  Send Another Inquiry
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Clean Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand-col">
+          <span class="footer-wordmark">LOOMCRAFT</span>
+          <p class="footer-note">
+            Precision custom woven apparel labels and garment trim. Static product configurator demo —
+            all pricing matrices, artwork previews, and cart states run locally in your browser.
+          </p>
+        </div>
+        <div class="footer-links-col">
+          <a href="./index.html#configure">Label Configurator</a>
+          <a href="./index.html#pricing-matrix">Pricing Matrix</a>
+          <a href="./index.html#specifications">Loom Specs</a>
+          <a href="./contact.html">Contact Us</a>
+          <button type="button" id="footer-promo-btn" class="footer-link-btn">
+            First-Order 15% Code
+          </button>
+        </div>
+        <div class="footer-legal">
+          <span>© 2026 Loomcraft Labels</span>
+          <span class="sep" aria-hidden="true">·</span>
+          <span>OEKO-TEX® Standard 100 Compliant</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Slide-Over Cart & Simulated Checkout Drawer -->
+    <div id="cart-backdrop" class="drawer-backdrop" hidden></div>
+    <aside
+      id="cart-drawer"
+      class="cart-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="cart-drawer-title"
+      hidden
+    >
+      <div class="cart-drawer__header">
+        <div>
+          <h2 id="cart-drawer-title" class="cart-drawer__title">Your Production Bag</h2>
+          <p class="cart-drawer__sub">Complimentary digital loom proof included</p>
+        </div>
+        <button type="button" id="cart-close-btn" class="icon-close-btn" aria-label="Close bag">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+
+      <div id="cart-drawer-body" class="cart-drawer__body">
+        <div id="cart-empty-state" class="cart-empty">
+          <p class="cart-empty__title">Your bag is currently empty</p>
+          <p class="cart-empty__desc">
+            Configure your custom woven label dimensions, fold style, and artwork on the storefront to
+            add a run.
+          </p>
+          <a href="./index.html#configure" class="btn-secondary" style="display: inline-flex; align-items: center; text-decoration: none;">
+            Open Configurator
+          </a>
+        </div>
+
+        <div id="cart-items-list" class="cart-items-list" hidden></div>
+
+        <div id="order-confirmation-panel" class="order-confirmation" hidden>
+          <div class="order-conf-badge">Order Confirmed</div>
+          <h3 id="order-conf-id" class="order-conf-title tabular-nums">Order #CWL-1042 Confirmed</h3>
+          <p class="order-conf-copy">
+            Your simulated production order and artwork spec sheet have been queued. A loom proof
+            summary is ready below.
+          </p>
+          <div id="order-conf-summary" class="order-conf-receipt"></div>
+          <div class="order-conf-actions">
+            <button type="button" id="download-spec-btn" class="btn-secondary">
+              Download JSON Spec
+            </button>
+            <button type="button" id="start-new-order-btn" class="btn-primary-buy">
+              Close Receipt
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="cart-drawer-footer" class="cart-drawer__footer" hidden>
+        <div class="promo-input-row">
+          <label for="promo-code-input" class="sr-only">Promo code</label>
+          <input
+            id="promo-code-input"
+            type="text"
+            placeholder="Promo code (try LOOM15)"
+            class="promo-input"
+          />
+          <button type="button" id="apply-promo-btn" class="btn-secondary">Apply</button>
+        </div>
+        <p id="promo-feedback" class="promo-feedback" aria-live="polite"></p>
+
+        <div class="cart-totals">
+          <div class="cart-total-row">
+            <span>Subtotal</span>
+            <span id="cart-subtotal" class="tabular-nums">$0.00</span>
+          </div>
+          <div id="cart-discount-row" class="cart-total-row cart-total-row--discount" hidden>
+            <span>Discount (<span id="cart-discount-code">LOOM15</span>)</span>
+            <span id="cart-discount-val" class="tabular-nums">-$0.00</span>
+          </div>
+          <div class="cart-total-row">
+            <span>Digital Loom Proof</span>
+            <span>Complimentary</span>
+          </div>
+          <div class="cart-total-row cart-total-row--grand">
+            <span>Estimated Total</span>
+            <span id="cart-grand-total" class="tabular-nums">$0.00</span>
+          </div>
+        </div>
+
+        <form id="checkout-sim-form" class="checkout-sim-form" hidden>
+          <h3 class="checkout-sim-heading">Production &amp; Proof Contact</h3>
+          <div class="checkout-fields">
+            <input id="checkout-name" type="text" required placeholder="Full Name" class="text-input" />
+            <input
+              id="checkout-brand"
+              type="text"
+              required
+              placeholder="Brand or Studio Name"
+              class="text-input"
+            />
+            <input
+              id="checkout-email"
+              type="email"
+              required
+              placeholder="Email for Loom Proof"
+              class="text-input"
+            />
+          </div>
+          <button type="submit" class="btn-primary-buy">Submit Simulated Order</button>
+        </form>
+
+        <button type="button" id="proceed-checkout-btn" class="btn-primary-buy">
+          Proceed to Proof &amp; Order Summary
+        </button>
+      </div>
+    </aside>
+
+    <!-- First-Order Promo Modal -->
+    <div id="promo-modal-backdrop" class="modal-backdrop" hidden></div>
+    <div
+      id="promo-modal"
+      class="promo-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="promo-modal-title"
+      hidden
+    >
+      <button type="button" id="promo-modal-close" class="icon-close-btn promo-modal__close" aria-label="Close offer">
+        <span aria-hidden="true">&times;</span>
+      </button>
+      <span class="promo-modal__kicker">First Production Run Offer</span>
+      <h2 id="promo-modal-title" class="promo-modal__title">Take 15% off your first woven label run</h2>
+      <p class="promo-modal__copy">
+        Apply code <strong>LOOM15</strong> to any order of 100 or more custom woven labels. Includes
+        complimentary Pantone thread matching and digital sew-out proofing.
+      </p>
+      <div class="promo-code-box">
+        <code id="modal-promo-code" class="promo-code-value">LOOM15</code>
+        <button type="button" id="apply-modal-promo-btn" class="btn-primary-buy">
+          Apply Code &amp; Continue
+        </button>
+      </div>
+      <p class="promo-modal__fine">Valid on orders of 100+ labels. Simulated locally in browser.</p>
+    </div>
+
+    <div id="toast-region" class="toast-region" aria-live="polite"></div>
+  </body>
+</html>
