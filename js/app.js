@@ -1522,6 +1522,208 @@
     });
   }
 
+  function applyPresetFromUrl() {
+    if (!el.configForm || !state.data) return;
+    const params = new URLSearchParams(window.location.search);
+    const presetId = params.get('preset');
+    if (!presetId) return;
+
+    const allPresets = (state.data.catalogProducts || []).concat(state.data.relatedProducts || []);
+    const match = allPresets.find(function (item) {
+      return item.id === presetId;
+    });
+    if (!match || !match.presetConfig) return;
+
+    const cfg = match.presetConfig;
+    if (cfg.width) {
+      state.width = cfg.width;
+      el.inputWidth.value = cfg.width.toFixed(2);
+    }
+    if (cfg.height) {
+      state.height = cfg.height;
+      el.inputHeight.value = cfg.height.toFixed(2);
+    }
+    if (cfg.styleId) state.styleId = cfg.styleId;
+    if (cfg.foldId) state.foldId = cfg.foldId;
+    if (cfg.backingId) state.backingId = cfg.backingId;
+    if (cfg.qty) state.qty = cfg.qty;
+    if (cfg.groundColorId) state.groundColorId = cfg.groundColorId;
+    if (cfg.threadColorId) state.threadColorId = cfg.threadColorId;
+
+    setGalleryViewMode('simulator');
+    showToast('Loaded ' + match.name + ' into configurator');
+  }
+
+  function bindCatalogPageEvents() {
+    const grid = document.getElementById('catalog-products-grid');
+    if (!grid || !state.data || !Array.isArray(state.data.catalogProducts)) return;
+
+    const filterBtns = document.querySelectorAll('#catalog-filter-tabs [data-filter]');
+    const sortSelect = document.getElementById('catalog-sort-select');
+    const countLabel = document.getElementById('catalog-count-label');
+
+    let activeFilter = 'all';
+    let activeSort = 'featured';
+
+    function renderCatalogGrid() {
+      let items = state.data.catalogProducts.slice();
+
+      if (activeFilter !== 'all') {
+        items = items.filter(function (item) {
+          return item.filterGroup === activeFilter;
+        });
+      }
+
+      if (activeSort === 'price_asc') {
+        items.sort(function (a, b) {
+          return a.startingPrice - b.startingPrice;
+        });
+      } else if (activeSort === 'price_desc') {
+        items.sort(function (a, b) {
+          return b.startingPrice - a.startingPrice;
+        });
+      } else if (activeSort === 'name_asc') {
+        items.sort(function (a, b) {
+          return a.name.localeCompare(b.name);
+        });
+      }
+
+      if (countLabel) {
+        countLabel.textContent =
+          items.length + (items.length === 1 ? ' custom format' : ' custom formats');
+      }
+
+      grid.textContent = '';
+
+      items.forEach(function (item) {
+        const card = document.createElement('article');
+        card.className = 'catalog-card';
+
+        const media = document.createElement('div');
+        media.className = 'catalog-card__media';
+        const img = document.createElement('img');
+        img.src = item.image;
+        img.alt = item.alt;
+        img.setAttribute('referrerpolicy', 'no-referrer');
+        media.appendChild(img);
+
+        const body = document.createElement('div');
+        body.className = 'catalog-card__body';
+
+        const cat = document.createElement('span');
+        cat.className = 'catalog-card__cat';
+        cat.textContent = item.category;
+
+        const title = document.createElement('h2');
+        title.className = 'catalog-card__title';
+        title.textContent = item.name;
+
+        const spec = document.createElement('p');
+        spec.className = 'catalog-card__spec';
+        spec.textContent = item.specSummary;
+
+        const priceRow = document.createElement('div');
+        priceRow.className = 'catalog-card__price-row';
+
+        const price = document.createElement('span');
+        price.className = 'catalog-card__price tabular-nums';
+        price.textContent = 'From ' + formatMoney(item.startingPrice);
+
+        const minQty = document.createElement('span');
+        minQty.className = 'catalog-card__min tabular-nums';
+        minQty.textContent = item.minQty + ' min qty';
+
+        priceRow.appendChild(price);
+        priceRow.appendChild(minQty);
+
+        const actions = document.createElement('div');
+        actions.className = 'catalog-card__actions';
+
+        const configLink = document.createElement('a');
+        configLink.href = './index.html?preset=' + encodeURIComponent(item.id) + '#configure';
+        configLink.className = 'btn-secondary';
+        configLink.textContent = 'Configure';
+
+        const quickAddBtn = document.createElement('button');
+        quickAddBtn.type = 'button';
+        quickAddBtn.className = 'btn-primary-buy';
+        quickAddBtn.textContent = 'Quick Add';
+        quickAddBtn.addEventListener('click', function () {
+          const cfg = item.presetConfig;
+          const styleObj = getSelectedOption(state.data.weaveStyles, cfg.styleId);
+          const foldObj = getSelectedOption(state.data.foldTypes, cfg.foldId);
+          const backingObj = getSelectedOption(state.data.backings, cfg.backingId || 'sew_on');
+          const groundObj = getSelectedOption(
+            state.data.groundColors,
+            cfg.groundColorId || 'bone'
+          );
+          const threadObj = getSelectedOption(
+            state.data.threadColors,
+            cfg.threadColorId || 'charcoal'
+          );
+
+          state.cart.push({
+            id: 'cat_' + item.id + '_' + Date.now(),
+            qty: cfg.qty || 100,
+            packs: 1,
+            width: Number(cfg.width).toFixed(2),
+            height: Number(cfg.height).toFixed(2),
+            styleName: styleObj.name,
+            foldName: foldObj.name,
+            backingName: backingObj.name,
+            turnaroundName: 'Standard Production',
+            groundName: groundObj.name,
+            groundHex: groundObj.hex,
+            threadName: threadObj.name,
+            threadHex: threadObj.hex,
+            artworkLabel: item.name,
+            artworkPreviewUrl: item.image,
+            notes: 'Catalog quick-add: ' + item.specSummary,
+            lineTotal: item.startingPrice,
+          });
+
+          saveCartToStorage();
+          openCartDrawer();
+          showToast('Added ' + item.name + ' starter run to bag');
+        });
+
+        actions.appendChild(configLink);
+        actions.appendChild(quickAddBtn);
+
+        body.appendChild(cat);
+        body.appendChild(title);
+        body.appendChild(spec);
+        body.appendChild(priceRow);
+        body.appendChild(actions);
+
+        card.appendChild(media);
+        card.appendChild(body);
+        grid.appendChild(card);
+      });
+    }
+
+    filterBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        activeFilter = btn.getAttribute('data-filter') || 'all';
+        filterBtns.forEach(function (b) {
+          const isMatch = b === btn;
+          b.classList.toggle('is-active', isMatch);
+          b.setAttribute('aria-selected', String(isMatch));
+        });
+        renderCatalogGrid();
+      });
+    });
+
+    if (sortSelect) {
+      sortSelect.addEventListener('change', function () {
+        activeSort = sortSelect.value;
+        renderCatalogGrid();
+      });
+    }
+
+    renderCatalogGrid();
+  }
+
   function bindCartAndGlobalEvents() {
 
     el.proceedCheckoutBtn.addEventListener('click', function () {
@@ -1627,11 +1829,13 @@
       if (el.configForm) {
         await preloadPresetSvgs();
         bindConfiguratorEvents();
+        applyPresetFromUrl();
         updateAll();
       }
       if (el.relatedProductsGrid) {
         renderRelatedProducts();
       }
+      bindCatalogPageEvents();
       bindContactPageEvents();
       renderCart();
 

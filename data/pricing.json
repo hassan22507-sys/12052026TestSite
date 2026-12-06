@@ -338,6 +338,218 @@
       }
     }
   ],
+  "catalogProducts": [
+    {
+      "id": "damask_neck_classic",
+      "name": "High-Density Damask Neck Labels",
+      "category": "Woven Labels",
+      "filterGroup": "woven",
+      "specSummary": "100D Polyester · End Fold · 2.25\" × 0.75\"",
+      "startingPrice": 62.00,
+      "minQty": 50,
+      "image": "./assets/images/gallery_damask_collar.jpg",
+      "alt": "High-density damask woven neck label sewn into organic sweatshirt collar",
+      "presetConfig": {
+        "styleId": "damask_hd",
+        "foldId": "end_fold",
+        "backingId": "sew_on",
+        "width": 2.25,
+        "height": 0.75,
+        "qty": 100,
+        "groundColorId": "bone",
+        "threadColorId": "charcoal"
+      }
+    },
+    {
+      "id": "end_fold_batch",
+      "name": "End-Fold Brand Collar Labels",
+      "category": "Woven Labels",
+      "filterGroup": "woven",
+      "specSummary": "100D Damask · +0.25\" Tucked Ends · 2.50\" × 1.00\"",
+      "startingPrice": 74.00,
+      "minQty": 50,
+      "image": "./assets/images/gallery_end_fold_stack.jpg",
+      "alt": "Stack of natural bone end-fold woven garment labels on linen",
+      "presetConfig": {
+        "styleId": "damask_hd",
+        "foldId": "end_fold",
+        "backingId": "sew_on",
+        "width": 2.5,
+        "height": 1.0,
+        "qty": 100,
+        "groundColorId": "bone",
+        "threadColorId": "charcoal"
+      }
+    },
+    {
+      "id": "denim_hem_tabs",
+      "name": "Center-Fold Denim Hem Tabs",
+      "category": "Woven Labels",
+      "filterGroup": "woven",
+      "specSummary": "Crisp Taffeta · Center Fold · 1.00\" × 1.00\"",
+      "startingPrice": 52.00,
+      "minQty": 50,
+      "image": "./assets/images/gallery_denim_hem.jpg",
+      "alt": "Center-fold woven brand tab sewn into raw selvedge denim seam",
+      "presetConfig": {
+        "styleId": "taffeta_vintage",
+        "foldId": "center_fold",
+        "backingId": "sew_on",
+        "width": 1.0,
+        "height": 1.0,
+        "qty": 100,
+        "groundColorId": "bone",
+        "threadColorId": "cobalt"
+      }
+    },
+    {
+      "id": "lustrous_satin_labels",
+      "name": "Lustrous Woven Satin Labels",
+      "category": "Satin & Cotton",
+      "filterGroup": "satin_cotton",
+      "specSummary": "50D Satin Warp · Soft Gloss · 2.25\" × 0.75\"",
+      "startingPrice": 67.00,
+      "minQty": 50,
+      "image": "./assets/images/product_satin_luster.svg",
+      "alt": "Lustrous 50D woven satin apparel label with soft gloss finish",
+      "presetConfig": {
+        "styleId": "satin_weave",
+        "foldId": "end_fold",
+        "backingId": "soft_backing",
+        "width": 2.25,
+        "height": 0.75,
+        "qty": 100,
+        "groundColorId": "optic_white",
+        "threadColorId": "charcoal"
+      }
+    },
+    {
+      "id": "manhattan_hem_labels",
+      "name": "Manhattan-Fold Streetwear Hem Tags",
+      "category": "Woven Labels",
+      "filterGroup": "woven",
+      "specSummary": "100D Damask · Tucked Top Lip · 1.25\" × 1.50\"",
+      "startingPrice": 66.00,
+      "minQty": 50,
+      "image": "./assets/images/product_manhattan_hem.svg",
+      "alt": "Black Manhattan-fold woven streetwear sleeve and bottom hem tag",
+      "presetConfig": {
+        "styleId": "damask_hd",
+        "foldId": "manhattan_fold",
+        "backingId": "sew_on",
+        "width": 1.25,
+        "height": 1.5,
+        "qty": 100,
+        "groundColorId": "obsidian",
+        "threadColorId": "ivory"
+      }
+    },
+    {
+      "id": "printed_care_labels",
+      "name": "Printed Satin Care & Size Labels",
+      "category": "Care & Size",
+      "filterGroup": "care_size",
+      "specSummary": "Matte Satin · Center Fold · 1.25\" × 2.00\"",
+      "startingPrice": 44.00,
+      "minQty": 50,
+      "image": "./assets/images/related_care_labels.jpg",
+      "alt": "Custom printed matte satin care and size labels fanned on travertine",
+      "presetConfig": {
+        "styleId": "satin_weave",
+        "foldId": "center_fold",
+        "backingId": "sew_on",
+        "width": 1.25,
+        "height": 2.0,
+        "qty": 100,
+        "groundColorId": "bone",
+        "threadColorId": "charcoal"
+      }
+    },
+    {
+      "id": "woven_size_pips",
+      "name": "Woven Size Tabs (XS–XXL)",
+      "category": "Care & Size",
+      "filterGroup": "care_size",
+      "specSummary": "100D Damask · Center Fold · 0.50\" × 1.00\"",
+      "startingPrice": 28.00,
+      "minQty": 50,
+      "image": "./assets/images/related_satin_woven.svg",
+      "alt": "Folded woven garment size tabs in XS through XL",
+      "presetConfig": {
+        "styleId": "damask_hd",
+        "foldId": "center_fold",
+        "backingId": "sew_on",
+        "width": 0.5,
+        "height": 1.0,
+        "qty": 250,
+        "groundColorId": "optic_white",
+        "threadColorId": "charcoal"
+      }
+    },
+    {
+      "id": "cotton_twill_labels",
+      "name": "Organic Cotton Twill Labels",
+      "category": "Satin & Cotton",
+      "filterGroup": "satin_cotton",
+      "specSummary": "Natural Herringbone Weave · Straight Cut · 2.50\" × 1.00\"",
+      "startingPrice": 58.00,
+      "minQty": 50,
+      "image": "./assets/images/product_cotton_twill.svg",
+      "alt": "Unbleached organic cotton twill garment label with botanical emblem",
+      "presetConfig": {
+        "styleId": "taffeta_vintage",
+        "foldId": "straight_cut",
+        "backingId": "sew_on",
+        "width": 2.5,
+        "height": 1.0,
+        "qty": 100,
+        "groundColorId": "bone",
+        "threadColorId": "charcoal"
+      }
+    },
+    {
+      "id": "merrowed_patches",
+      "name": "Merrowed Woven Crest Patches",
+      "category": "Patches & Tags",
+      "filterGroup": "patches_tags",
+      "specSummary": "Metallic Lurex Damask · Iron-On Seal · 2.50\" × 2.00\"",
+      "startingPrice": 89.00,
+      "minQty": 50,
+      "image": "./assets/images/related_iron_on_patches.svg",
+      "alt": "Heavy woven outerwear patch with merrowed border and heat-seal backing",
+      "presetConfig": {
+        "styleId": "metallic_damask",
+        "foldId": "straight_cut",
+        "backingId": "iron_on",
+        "width": 2.5,
+        "height": 2.0,
+        "qty": 100,
+        "groundColorId": "slate_navy",
+        "threadColorId": "gold_lurex"
+      }
+    },
+    {
+      "id": "locker_loop_tags",
+      "name": "Woven Locker Loop & Miter Tags",
+      "category": "Woven Labels",
+      "filterGroup": "woven",
+      "specSummary": "100D Damask · Loop Fold · 0.60\" × 3.25\"",
+      "startingPrice": 65.00,
+      "minQty": 50,
+      "image": "./assets/images/product_locker_loop.svg",
+      "alt": "Woven collar locker loop hanger label in navy and bone",
+      "presetConfig": {
+        "styleId": "damask_hd",
+        "foldId": "loop_fold",
+        "backingId": "sew_on",
+        "width": 0.6,
+        "height": 3.25,
+        "qty": 100,
+        "groundColorId": "slate_navy",
+        "threadColorId": "ivory"
+      }
+    }
+  ],
   "promo": {
     "code": "LOOM15",
     "discountPercent": 15,

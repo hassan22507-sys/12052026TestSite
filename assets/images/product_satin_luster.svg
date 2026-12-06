@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <rect width="400" height="300" fill="#E9ECEF"/>
+  <rect x="64" y="88" width="272" height="124" rx="4" fill="#FAF8F4" stroke="#CFD6DF" stroke-width="1.5"/>
+  <line x1="84" y1="88" x2="84" y2="212" stroke="#D7D1C7" stroke-dasharray="4 3"/>
+  <line x1="316" y1="88" x2="316" y2="212" stroke="#D7D1C7" stroke-dasharray="4 3"/>
+  <path d="M64 110L336 168" stroke="#FFFFFF" stroke-width="18" opacity="0.45"/>
+  <text x="200" y="148" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="600" letter-spacing="4" fill="#1E2B3C">MAISON SÉVRE</text>
+  <text x="200" y="172" text-anchor="middle" font-family="sans-serif" font-size="9.5" letter-spacing="2.8" fill="#5B6470">50D LUSTROUS SATIN WEAVE</text>
+</svg>

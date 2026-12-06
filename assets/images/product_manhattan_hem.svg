@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <rect width="400" height="300" fill="#E7ECF0"/>
+  <rect x="130" y="64" width="140" height="172" rx="4" fill="#1B1B1D"/>
+  <rect x="130" y="64" width="140" height="24" fill="#2A2A2D" stroke="#535358" stroke-width="1"/>
+  <line x1="130" y1="88" x2="270" y2="88" stroke="#8C8C94" stroke-dasharray="4 3"/>
+  <path d="M200 112L218 134L200 156L182 134L200 112Z" stroke="#F4F1EA" stroke-width="2"/>
+  <text x="200" y="186" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" letter-spacing="2.8" fill="#F4F1EA">ATELIER</text>
+  <text x="200" y="206" text-anchor="middle" font-family="sans-serif" font-size="9" letter-spacing="2" fill="#C29B48">MANHATTAN FOLD</text>
+</svg>

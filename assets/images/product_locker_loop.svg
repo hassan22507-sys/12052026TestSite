@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <rect width="400" height="300" fill="#E3E8EE"/>
+  <path d="M168 184C168 110 176 74 200 74C224 74 232 110 232 184" fill="#1E2B3C" stroke="#141D29" stroke-width="2"/>
+  <path d="M179 184C179 120 185 88 200 88C215 88 221 120 221 184" fill="#E3E8EE" stroke="#C29B48" stroke-width="1.5"/>
+  <rect x="148" y="176" width="104" height="44" rx="3" fill="#FAF8F4" stroke="#1E2B3C" stroke-width="2"/>
+  <line x1="148" y1="190" x2="252" y2="190" stroke="#B6BFC9" stroke-dasharray="3 2"/>
+  <text x="200" y="209" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" letter-spacing="2" fill="#1E2B3C">NORTHERN FIELD</text>
+</svg>
